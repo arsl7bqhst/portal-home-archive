@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界杯直播 · 信息索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f4f9fd;
+            color: #1a2b3c;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 12px 18px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 40, 60, 0.06);
+            margin-bottom: 32px;
+        }
+
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #0d5e6b;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2a4b5c;
+            font-size: 0.95rem;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #2ba6b0;
+            color: #0d5e6b;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(135deg, #d9f0f3 0%, #b2dfe6 100%);
+            border-radius: 28px;
+            padding: 40px 32px;
+            margin-bottom: 38px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #083b44;
+            line-height: 1.3;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            max-width: 700px;
+            color: #1e4b58;
+            margin-bottom: 22px;
+        }
+
+        .hero .meta-note {
+            font-size: 0.9rem;
+            color: #3d6b78;
+            background: rgba(255,255,255,0.5);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 三个场景卡片网格 */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .scene-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 20px 24px;
+            box-shadow: 0 6px 16px rgba(0, 50, 70, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(43, 166, 176, 0.10);
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 60, 80, 0.08);
+        }
+
+        .scene-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .scene-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0f4e5a;
+            margin-bottom: 8px;
+        }
+
+        .scene-card p {
+            font-size: 0.94rem;
+            color: #2e535f;
+            margin-bottom: 10px;
+        }
+
+        .scene-card .tag {
+            display: inline-block;
+            background: #e1f2f5;
+            color: #0d5e6b;
+            font-size: 0.75rem;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        /* 内容介绍块 (常见说明) */
+        .info-block {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 28px;
+            margin-bottom: 36px;
+            border: 1px solid #ddeef2;
+        }
+
+        .info-block h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #083b44;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-block h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background: #2ba6b0;
+            border-radius: 12px;
+        }
+
+        .info-block p, .info-block li {
+            font-size: 0.98rem;
+            color: #1e3b47;
+            margin-bottom: 10px;
+        }
+
+        .info-block ul {
+            padding-left: 20px;
+            list-style: none;
+        }
+
+        .info-block ul li::before {
+            content: "▹";
+            color: #2ba6b0;
+            font-weight: bold;
+            display: inline-block;
+            width: 18px;
+        }
+
+        .faq-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 24px;
+            margin-top: 14px;
+        }
+
+        .faq-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #d3e6ec;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: #0f4e5a;
+            font-size: 0.95rem;
+        }
+
+        .faq-a {
+            font-size: 0.9rem;
+            color: #2e5b68;
+            margin-top: 2px;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #4a6f7c;
+            padding: 20px 0 12px;
+            border-top: 1px solid #d0e3e9;
+        }
+
+        .footer-note a {
+            color: #0d5e6b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body { padding: 12px; }
+            .hero { padding: 28px 18px; }
+            .hero h1 { font-size: 1.8rem; }
+            .nav { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .nav-links { gap: 16px; }
+            .faq-preview { grid-template-columns: 1fr; }
+            .info-block { padding: 24px 18px; }
+            .scene-card { padding: 22px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 导航 -->
+    <nav class="nav">
+        <span class="nav-brand">⚽ 直播索引</span>
+        <div class="nav-links">
+            <a href="#scenes">场景</a>
+            <a href="#info">说明</a>
+            <a href="https://portal-home-worldcup.com" style="border-bottom-color: #2ba6b0;">世界杯直播</a>
+        </div>
+    </nav>
+
+    <!-- hero -->
+    <section class="hero">
+        <h1>比赛资料的整理与索引</h1>
+        <p>从赛程、回放、数据到观赛路径，这个页面更像一张信息卡片——把零散的内容收拢到一起，方便你快速定位自己需要的部分。不是所有入口都藏在深处，有些就在手边。</p>
+        <span class="meta-note">📋 持续整理 · 侧重实用性</span>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <section id="scenes">
+        <div class="scene-grid">
+            <div class="scene-card">
+                <span class="scene-icon">📅</span>
+                <h3>赛程与时间线</h3>
+                <p>把比赛日、对阵、阶段排成一条简洁的时间轴，方便提前规划。每轮更新后保留历史场次记录，方便回溯。</p>
+                <span class="tag">日历视图</span>
+            </div>
+            <div class="scene-card">
+                <span class="scene-icon">📺</span>
+                <h3>观赛路径整理</h3>
+                <p>不同渠道的直播入口、回放平台、集锦来源放在一起对比。不是推荐，而是给你一个选择框。</p>
+                <span class="tag">多源对照</span>
+            </div>
+            <div class="scene-card">
+                <span class="scene-icon">📊</span>
+                <h3>数据与记录</h3>
+                <p>积分、射手榜、助攻、出线形势——把官方数据重新组织成更容易扫描的卡片，减少翻页次数。</p>
+                <span class="tag">结构化</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见说明 (含FAQ摘要) -->
+    <section id="info" class="info-block">
+        <h2>常见说明与提示</h2>
+        <p>下面是一些基于过往观赛经验整理出来的细节，算不上「指南」，更像是随手记下的备注。希望对整理信息的人有一点参考价值。</p>
+        <ul>
+            <li>赛程时间通常以比赛当地时间为基准，注意时区转换，尤其是小组赛阶段跨夜场次较多。</li>
+            <li>部分直播源可能需要区域验证，提前准备备用路径会更省心。</li>
+            <li>回放资源一般在完赛 2–4 小时内上线，不同平台延迟略有差异。</li>
+        </ul>
+        <div class="faq-preview">
+            <div class="faq-item">
+                <div class="faq-q">❓ 如何快速找到当前比赛？</div>
+                <div class="faq-a">首页会置顶最近 24 小时内的赛事，也可以直接通过<a href="https://portal-home-worldcup.com">世界杯直播</a>进入赛程总览，按日期筛选。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">❓ 数据多久更新一次？</div>
+                <div class="faq-a">积分和射手榜在每场比赛结束后 30 分钟内同步，小组赛阶段会随最后一轮同时更新。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">❓ 有没有无插件直播？</div>
+                <div class="faq-a">部分平台提供网页直接播放，但体验受浏览器和网络影响。建议在稳定的 Wi-Fi 环境下测试。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">❓ 往届比赛记录能查吗？</div>
+                <div class="faq-a">目前主要整理当届内容，历史数据在逐步归档中，后续会以独立页面形式补充。</div>
+            </div>
+        </div>
+        <p style="margin-top: 18px; font-size: 0.9rem; color: #3d6b78;">以上内容仅作资料整理，不构成观赛建议。具体直播可用性以实际页面为准。</p>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer-note">
+        <span>信息索引 · </span>
+        <a href="https://portal-home-worldcup.com">世界杯直播</a>
+        <span> · 持续更新</span>
+    </footer>
+
+</div>
+</body>
+</html>
