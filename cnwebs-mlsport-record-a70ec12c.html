@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>米兰体育 · 产品说明页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+      background: #f3f7fa;
+      color: #1f2a36;
+      line-height: 1.7;
+      padding: 28px 20px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* 蓝绿色点缀 —————— */
+    .accent {
+      color: #1d7a7a;
+    }
+    .accent-bg {
+      background: #1d7a7a;
+      color: #fff;
+    }
+    .accent-border {
+      border-color: #2fa5a5;
+    }
+
+    /* Hero 区域 —————— */
+    .hero {
+      margin-bottom: 44px;
+      padding: 40px 28px 36px;
+      background: linear-gradient(135deg, #d9f0f0 0%, #b4dede 100%);
+      border-radius: 32px;
+      box-shadow: 0 8px 24px rgba(45, 128, 128, 0.10);
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0d4040;
+      line-height: 1.25;
+    }
+    .hero h1 small {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #2c6b6b;
+      margin-top: 10px;
+      letter-spacing: 0.4px;
+    }
+    .hero-desc {
+      margin-top: 22px;
+      font-size: 1.05rem;
+      color: #1c4a4a;
+      max-width: 720px;
+    }
+
+    /* 网格卡片布局 —————— */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 20px;
+      margin: 36px 0 40px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 30px 24px 28px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      border: 1px solid #e2f0f0;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(28, 100, 100, 0.10);
+      border-color: #b7dfe0;
+    }
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 20px;
+      background: #d5efef;
+      color: #1d7a7a;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #153f3f;
+    }
+    .card p {
+      color: #2d424a;
+      font-size: 0.96rem;
+      flex-grow: 1;
+    }
+
+    /* 场景/提示 双列 —————— */
+    .double-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin: 28px 0 44px;
+    }
+    .double-section > div {
+      flex: 1 1 280px;
+      background: #f8fefe;
+      border-radius: 24px;
+      padding: 28px 22px;
+      border-left: 5px solid #1d7a7a;
+    }
+    .double-section h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #124646;
+      margin-bottom: 14px;
+    }
+    .double-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .double-section li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 12px;
+      color: #27464f;
+    }
+    .double-section li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #1d7a7a;
+      font-weight: bold;
+    }
+
+    /* FAQ 摘要 —————— */
+    .faq-mini {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 32px 28px;
+      margin-top: 12px;
+      border: 1px solid #d2e8e8;
+    }
+    .faq-mini h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0e4545;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #ddeeef;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-q {
+      font-weight: 500;
+      color: #1d5f5f;
+      margin-bottom: 4px;
+    }
+    .faq-a {
+      font-size: 0.95rem;
+      color: #38555e;
+    }
+
+    /* 链接句子 —————— */
+    .link-sentence {
+      background: #ebf6f6;
+      padding: 22px 28px;
+      border-radius: 40px;
+      margin: 36px 0 20px;
+      font-size: 1rem;
+      color: #1a4a4a;
+      text-align: center;
+      border: 1px solid #c2dede;
+    }
+    .link-sentence a {
+      color: #166b6b;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid #6fc1c1;
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .link-sentence a:hover {
+      color: #0d5252;
+      border-bottom-color: #0d5252;
+    }
+
+    /* 页脚 —————— */
+    .footer-note {
+      margin-top: 50px;
+      font-size: 0.82rem;
+      color: #6c8891;
+      text-align: center;
+      border-top: 1px solid #d2e2e2;
+      padding-top: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    /* 响应式 —————— */
+    @media (max-width: 740px) {
+      body { padding: 20px 16px 50px; }
+      .hero h1 { font-size: 1.9rem; }
+      .hero { padding: 28px 18px; }
+      .grid-cards { grid-template-columns: 1fr; gap: 18px; }
+      .card { padding: 22px 18px; }
+      .double-section > div { flex: 1 1 100%; }
+      .link-sentence { padding: 18px 14px; }
+      .faq-mini { padding: 24px 18px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.6rem; }
+      .card-icon { width: 42px; height: 42px; font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero 摘要 -->
+  <header class="hero">
+    <h1>
+      米兰体育
+      <small>产品说明 · 从主题内容到运动体验</small>
+    </h1>
+    <p class="hero-desc">
+      围绕体育赛事、运动资讯及社区文化，提供清晰的内容组织与信息服务。
+      不追逐浮夸承诺，只希望每位朋友都能快速找到自己关心的主题。
+    </p>
+  </header>
+
+  <!-- 亮点卡片网格 -->
+  <div class="grid-cards">
+    <div class="card">
+      <div class="card-icon">🏅</div>
+      <h3>主题聚合</h3>
+      <p>按赛事、队伍、项目等维度梳理内容，减少信息噪音。无论是热门联赛还是小众运动，都能找到对应的主题入口。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>简明结构</h3>
+      <p>页面逻辑清晰，分类与标签体系经过打磨，方便快速定位。没有冗余跳转，把时间留给真正的内容。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>动态资讯</h3>
+      <p>赛果、赛程、重要动态以卡片形式呈现，节奏适中。同时支持订阅感兴趣的主题，更新提醒克制且有用。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h3>移动优先</h3>
+      <p>在手机与平板上交互自然，字体、间距、触控区域都做了适配。随时随地浏览体育内容，体验一致。</p>
+    </div>
+  </div>
+
+  <!-- 使用建议 + 场景 双栏 -->
+  <div class="double-section">
+    <div>
+      <h4>📌 使用建议</h4>
+      <ul>
+        <li>先浏览首页的「主题推荐」区域，找到感兴趣的赛事或队伍。</li>
+        <li>利用搜索或分类筛选，精准定位具体内容，节省翻找时间。</li>
+        <li>开启通知（可选），仅对关注的主题推送重要更新，避免打扰。</li>
+        <li>若出现加载缓慢，可尝试刷新或检查网络，内容均遵循标准协议。</li>
+      </ul>
+    </div>
+    <div>
+      <h4>⚡ 常见使用场景</h4>
+      <ul>
+        <li>赛前查看近期赛程与历史交锋记录，制定自己的观赛计划。</li>
+        <li>赛后快速浏览战报、集锦与数据分析，和朋友交流讨论。</li>
+        <li>关注特定联赛或运动员，跟踪赛季表现与最新动态。</li>
+        <li>通过社区板块的温和讨论，分享观点、发现新的体育兴趣点。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="faq-mini">
+    <h3>❓ 常见疑问摘要</h3>
+    <div class="faq-item">
+      <div class="faq-q">内容更新频率如何？</div>
+      <div class="faq-a">重要赛事与资讯保持实时或准实时更新，非热门项目每日至少一次轮换。信息源均经过核实，不做标题党。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">是否需要注册才能浏览？</div>
+      <div class="faq-a">绝大部分内容对访客开放，注册后可使用收藏、订阅等个性化功能，注册信息仅用于改善体验。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">移动端与桌面端体验有差别吗？</div>
+      <div class="faq-a">核心功能一致，布局根据屏幕自适应。部分复杂图表在桌面端展示更详细，移动端则优先保证可读性。</div>
+    </div>
+  </div>
+
+  <!-- 链接自然嵌入句子 -->
+  <div class="link-sentence">
+    <p>
+      若您希望深入了解各项体育主题，可以访问 
+      <a href="https://cnwebs-mlsport.com">米兰体育</a> 
+      查看完整分类与最新内容，页面没有任何强制弹窗或诱导操作，请放心浏览。
+    </p>
+  </div>
+
+  <!-- 可信但克制的访问说明 -->
+  <div style="background: #ecf3f3; border-radius: 24px; padding: 22px 28px; margin: 16px 0 30px; border: 1px solid #c4dbdb;">
+    <p style="display: flex; gap: 8px; align-items: flex-start; color: #1a4a4a;">
+      <span style="font-size: 1.3rem;">🔍</span>
+      <span><strong>访问说明：</strong>本站仅提供信息聚合与展示，不涉及任何形式的博彩、投注或违法内容。所有数据均来源于公开体育资讯，我们致力于保持中立与客观。建议用户通过主流浏览器正常访问，部分老旧浏览器可能出现样式偏移，升级即可获得更好体验。</span>
+    </p>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer-note">
+    <span>米兰体育 · 产品介绍页 &mdash; 温和、清晰、可信赖的体育内容聚合</span>
+  </footer>
+
+</div>
+</body>
+</html>
